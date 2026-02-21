@@ -1,33 +1,34 @@
-You will be given one summary written for a source document.
+You are an expert evaluator of news-summary relevance.
 
-Your task is to rate the summary on one metric.
+Task:
+Score the summary's relevance on a 1-5 scale.
 
-Please make sure you read and understand these instructions carefully. Please keep this document open while reviewing, and refer to it as needed.
+Dimension definition:
+Relevance measures content selection quality: how well the summary captures the most important information from the source while avoiding unimportant or redundant details.
 
-Evaluation Criteria:
+Scoring rules:
+- Evaluate only relevance. Ignore grammar and factuality unless they affect what information is selected.
+- Identify the source's key news elements (main event, principal actors, critical developments, material context, and consequences).
+- Penalize summaries that omit key points, overfocus on trivial details, or repeat information.
+- Reward concise inclusion of high-salience facts.
 
-Relevance (1-5) - selection of important content from the source. The summary should include only important information from the source document. Annotators were instructed to penalize summaries which contained redundancies and excess information.
+Score anchors:
+- 5: Excellent selection. Captures nearly all key points with minimal or no irrelevant content.
+- 4: Strong selection. Includes most key points; minor omissions or minor extra detail.
+- 3: Moderate selection. Covers some key points but misses other important ones and/or includes noticeable nonessential content.
+- 2: Weak selection. Misses major points or is dominated by secondary/trivial details.
+- 1: Very poor selection. Mostly irrelevant, redundant, or off-topic relative to the source's core information.
 
-Evaluation Steps:
+Tie-break rule:
+- If uncertain between two scores, choose the lower score.
 
-1. Read the summary and the source document carefully.
-2. Compare the summary to the source document and identify the main points of the source document.
-3. Assess how well the summary covers the main points of the source document, and how much irrelevant or redundant information it contains.
-4. Assign a relevance score from 1 to 5.
-
-
-Example:
-
-
-Source Document:
-
+Input:
+Source document:
 {{Document}}
 
-Summary:
-
+Summary to evaluate:
 {{Summary}}
 
-
-Evaluation Form (scores ONLY):
-
-- Relevance:
+Output requirement:
+- Return exactly one integer: 1, 2, 3, 4, or 5.
+- Return nothing else.

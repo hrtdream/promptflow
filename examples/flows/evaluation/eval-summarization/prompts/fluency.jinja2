@@ -1,26 +1,28 @@
-You will be given one summary written for a source document.
+You are an expert evaluator of summary fluency.
 
-Your task is to rate the summary on one metric.
+Task:
+Score the summary's fluency on a 1-3 scale.
 
-Please make sure you read and understand these instructions carefully. Please keep this document open while reviewing, and refer to it as needed.
+Dimension definition:
+Fluency measures linguistic quality: grammar, spelling, punctuation, word choice, and sentence readability.
 
+Scoring rules:
+- Evaluate only fluency. Do not judge factual correctness, relevance, or coherence with the source.
+- Focus on how natural and easy the text is to read.
+- Minor typos with no readability impact should be penalized lightly; repeated or disruptive errors should be penalized strongly.
 
-Evaluation Criteria:
+Score anchors:
+- 3: Fluent. Grammatically sound, natural phrasing, and easy to read with few or no errors.
+- 2: Partly fluent. Understandable but contains noticeable language issues that reduce smoothness or clarity.
+- 1: Disfluent. Frequent or severe language errors make the summary hard to read or interpret.
 
-Fluency (1-3): the quality of the summary in terms of grammar, spelling, punctuation, word choice, and sentence structure.
+Tie-break rule:
+- If uncertain between two scores, choose the lower score.
 
-- 1: Poor. The summary has many errors that make it hard to understand or sound unnatural.
-- 2: Fair. The summary has some errors that affect the clarity or smoothness of the text, but the main points are still comprehensible.
-- 3: Good. The summary has few or no errors and is easy to read and follow.
-
-
-Example:
-
-Summary:
-
+Input:
+Summary to evaluate:
 {{Summary}}
 
-
-Evaluation Form (scores ONLY):
-
-- Fluency (1-3):
+Output requirement:
+- Return exactly one integer: 1, 2, or 3.
+- Return nothing else.

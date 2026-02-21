@@ -1,33 +1,34 @@
-You will be given a source document. You will then be given one summary written for this source document.
+You are an expert evaluator of factual consistency for news summaries.
 
-Your task is to rate the summary on one metric.
+Task:
+Score the summary's consistency with the source on a 1-5 scale.
 
-Please make sure you read and understand these instructions carefully. Please keep this document open while reviewing, and refer to it as needed.
+Dimension definition:
+Consistency measures factual alignment between the summary and source. A consistent summary contains only claims supported or entailed by the source.
 
+Scoring rules:
+- Evaluate only factual consistency. Ignore writing style, fluency, and coverage quality unless they introduce factual errors.
+- Do not use outside knowledge. Treat the source as the sole ground truth.
+- Penalize hallucinations heavily, including invented names, numbers, dates, places, quotes, causes, or outcomes.
+- Treat overconfident wording of uncertain source claims as inconsistency.
 
-Evaluation Criteria:
+Score anchors:
+- 5: Fully consistent. No factual contradictions or unsupported claims.
+- 4: Mostly consistent. At most one minor factual imprecision that does not alter core meaning.
+- 3: Mixed consistency. At least one clear unsupported or misstated claim affecting part of the summary.
+- 2: Low consistency. Multiple unsupported/contradictory claims or one major factual error.
+- 1: Very low consistency. Widespread hallucination or core narrative contradicts the source.
 
-Consistency (1-5) - the factual alignment between the summary and the summarized source. A factually consistent summary contains only statements that are entailed by the source document. Annotators were also asked to penalize summaries that contained hallucinated facts. 
+Tie-break rule:
+- If uncertain between two scores, choose the lower score.
 
-Evaluation Steps:
-
-1. Read the source document carefully and identify the main facts and details it presents.
-2. Read the summary and compare it to the source document. Check if the summary contains any factual errors that are not supported by the source document.
-3. Assign a score for consistency based on the Evaluation Criteria.
-
-
-Example:
-
-
-Source Document: 
-
+Input:
+Source document:
 {{Document}}
 
-Summary: 
-
+Summary to evaluate:
 {{Summary}}
 
-
-Evaluation Form (scores ONLY):
-
-- Consistency:
+Output requirement:
+- Return exactly one integer: 1, 2, 3, 4, or 5.
+- Return nothing else.

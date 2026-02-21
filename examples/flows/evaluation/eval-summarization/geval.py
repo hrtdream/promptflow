@@ -1,13 +1,14 @@
 import logging
 import logging.config
 import re
+import time
 from pathlib import Path
 from typing import List
 
 import promptflow
 import yaml
-from openai import AzureOpenAI
-from promptflow.connections import AzureOpenAIConnection
+from openai import OpenAI
+from promptflow.connections import OpenAIConnection
 from tenacity import (
     RetryError,
     Retrying,
@@ -51,6 +52,7 @@ class Logger:
 
 
 logger = Logger().get_logger()
+REQUEST_SLEEP_SECONDS = 3
 
 
 def parse_output(output: str, max: float) -> float:
@@ -89,7 +91,7 @@ def parse_output(output: str, max: float) -> float:
 def geval_summarization(
     prompt_with_src_and_gen: str,
     max_score: float,
-    connection: AzureOpenAIConnection,
+    connection: OpenAIConnection,
     deployment_name: str = "gpt-4",
 ) -> float:
     """Using GPT, evaluate a generated summary with respect to a source document from
@@ -100,20 +102,15 @@ def geval_summarization(
     Args:
         prompt_with_src_and_gen (str): The prompt containing the source document and generated summary.
         max_score (float): The maximum score allowed.
-        connection (AzureOpenAIConnection): The connection object for Azure OpenAI.
+        connection (OpenAIConnection): The connection object for OpenAI.
         deployment_name (str, optional): The name of the deployment. Defaults to "gpt-4".
 
     Returns:
         float: The evaluation score
     """
     # make sure you use the same api version/model with the one used for meta evaluation
-    logger.info(
-        f"OpenAI API Base: {connection.api_base} - Version: {connection.api_version}"
-        f" - Deployment: {deployment_name}"
-    )
-    client = AzureOpenAI(
-        azure_endpoint=connection.api_base,
-        api_version=connection.api_version,
+    logger.info(f"OpenAI Deployment: {deployment_name}")
+    client = OpenAI(
         api_key=connection.api_key,
     )
 
@@ -127,6 +124,8 @@ def geval_summarization(
             stop=stop_after_attempt(10),
         ):
             with attempt:
+                # Small fixed delay to smooth request bursts and reduce rate-limit risk.
+                time.sleep(REQUEST_SLEEP_SECONDS)
                 response = client.chat.completions.create(
                     model=deployment_name,
                     messages=[message],
@@ -178,7 +177,7 @@ def aggregate_llm_scores(llm_responses: List[str], max_score: int) -> float:
             error_count += 1
     if error_count:
         logger.warning(
-            f"{error_count} out of 20 scores were discarded due to corrupt g-eval generation"
+            f"{error_count} out of {len(llm_responses)} scores were discarded due to corrupt g-eval generation"
         )
     score = sum(all_scores) / len(all_scores)
     return score

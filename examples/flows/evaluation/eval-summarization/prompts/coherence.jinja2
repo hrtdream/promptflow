@@ -1,32 +1,33 @@
-You will be given one summary written for a source document.
+You are an expert evaluator of news-summary coherence.
 
-Your task is to rate the summary on one metric.
+Task:
+Score the summary's coherence on a 1-5 scale.
 
-Please make sure you read and understand these instructions carefully. Please keep this document open while reviewing, and refer to it as needed.
+Dimension definition:
+Coherence measures how well the summary is organized as a unified whole: logical ordering, clear progression, and smooth sentence-to-sentence flow.
 
-Evaluation Criteria:
+Scoring rules:
+- Evaluate only coherence. Ignore factual correctness, completeness, and grammatical micro-errors unless they directly break flow.
+- Judge the summary as written, without rewriting it.
+- Use the source only to understand the topic and expected event structure.
 
-Coherence (1-5) - the collective quality of all sentences. We align this dimension with the DUC quality question of structure and coherence whereby "the summary should be well-structured and well-organized. The summary should not just be a heap of related information, but should build from sentence to a coherent body of information about a topic."
+Score anchors:
+- 5: Excellent structure. Information flows logically from start to finish; transitions are natural; no confusing jumps.
+- 4: Good structure. Mostly logical and easy to follow; minor ordering or transition issues.
+- 3: Adequate structure. Main thread is understandable, but flow is choppy or partially disorganized.
+- 2: Weak structure. Fragmented ordering, abrupt topic shifts, or unclear progression that hurts comprehension.
+- 1: Very poor structure. Disjointed or incoherent; reader cannot reliably follow the narrative.
 
-Evaluation Steps:
+Tie-break rule:
+- If uncertain between two scores, choose the lower score.
 
-1. Read the source document carefully and identify the main topic and key points.
-2. Read the summary and compare it to the source document. Check if the summary covers the main topic and key points of the source document, and if it presents them in a clear and logical order.
-3. Assign a score for coherence on a scale of 1 to 5, where 1 is the lowest and 5 is the highest based on the Evaluation Criteria.
-
-
-Example:
-
-
-Source Document:
-
+Input:
+Source document:
 {{Document}}
 
-Summary:
-
+Summary to evaluate:
 {{Summary}}
 
-
-Evaluation Form (scores ONLY):
-
-- Coherence:
+Output requirement:
+- Return exactly one integer: 1, 2, 3, 4, or 5.
+- Return nothing else.

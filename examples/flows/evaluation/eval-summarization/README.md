@@ -34,11 +34,11 @@ pip install -r requirements.txt
 
 ### Setup connection
 
-Prepare your Azure OpenAI resource follow this [instruction](https://learn.microsoft.com/en-us/azure/cognitive-services/openai/how-to/create-resource?pivots=web-portal) and get your `api_key` if you don't have one.
+Prepare your OpenAI API key if you don't have one.
 
 ```bash
 # Override keys with --set to avoid yaml file changes
-pf connection create --file ../../../connections/azure_openai.yml --set api_key=<your_api_key> api_base=<your_api_base>
+pf connection create --file ../../../connections/openai.yml --set api_key=<your_api_key>
 ```
 
 Note that this evaluation flow is only validated to work with certain GPT-4 models versions (see meta-evaluation section).
