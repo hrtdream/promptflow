@@ -52,7 +52,7 @@ class Logger:
 
 
 logger = Logger().get_logger()
-REQUEST_SLEEP_SECONDS = 3
+REQUEST_SLEEP_SECONDS = 0.8
 
 
 def parse_output(output: str, max: float) -> float:
